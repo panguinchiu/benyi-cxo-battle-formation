@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>本一科技｜CXO Battle Formation｜FITI 2026</title>
+<style>
+:root{--bg:#f6f8fb;--card:#ffffff;--ink:#1c2430;--muted:#667085;--line:#d9e1ec;--blue:#2563eb;--cyan:#00a8b5;--green:#16a34a;--orange:#f97316;--red:#dc2626;--violet:#7c3aed;--dark:#111827;--shadow:0 16px 40px rgba(15,23,42,.08);--radius:20px}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC","PingFang TC","Microsoft JhengHei",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;-webkit-font-smoothing:antialiased}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px 60px}
+.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#0f172a 0%,#164e63 48%,#0e7490 100%);color:#fff;padding:52px 24px 44px;text-align:center}
+.hero::before{content:"";position:absolute;width:500px;height:500px;border-radius:50%;background:rgba(255,255,255,.08);right:-160px;top:-220px}
+.hero::after{content:"";position:absolute;width:320px;height:320px;border-radius:50%;background:rgba(20,184,166,.18);left:-120px;bottom:-180px}
+.hero *{position:relative;z-index:1}
+.hero-logo{display:inline-flex;align-items:center;padding:12px 16px;border-radius:22px;background:#f9f9f9;border:1px solid rgba(255,255,255,.72);box-shadow:0 24px 58px rgba(0,0,0,.23);margin-bottom:16px}
+.hero h1{font-size:42px;font-weight:700;margin:8px 0 12px;line-height:1.25}
+.hero p{font-size:15px;color:rgba(255,255,255,.75);margin:0 auto;max-width:680px}
+.hero-tags{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:20px}
+.hero-tags span{font-size:12px;padding:5px 14px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.85)}
+.nav{position:sticky;top:0;z-index:100;background:rgba(246,248,251,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:10px 0}
+.nav-inner{max-width:960px;margin:0 auto;padding:0 20px;display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.nav-brand{display:flex;align-items:center;padding:6px 10px;border-radius:999px;background:#f9f9f9;border:1px solid rgba(148,163,184,.35);margin-right:4px;font-size:13px;font-weight:600;color:var(--ink);gap:6px}
+.tab-btn{font-size:13px;padding:6px 14px;border-radius:999px;border:none;background:transparent;color:var(--muted);cursor:pointer;font-weight:500;transition:all .2s}
+.tab-btn:hover{background:rgba(37,99,235,.08);color:var(--blue)}
+.tab-btn.active{background:var(--blue);color:#fff}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px;margin-bottom:20px}
+.thesis{margin-top:-28px;position:relative;z-index:5}
+.thesis .card{border:0;background:linear-gradient(135deg,#fff 0%,#f0fbff 100%)}
+.sec-tag{font-size:11px;font-weight:700;letter-spacing:3px;color:var(--blue);text-transform:uppercase;margin:0 0 6px}
+.sec-title{font-size:22px;font-weight:700;margin:0 0 6px;line-height:1.35}
+.sec-desc{font-size:14px;color:var(--muted);margin:0 0 16px;line-height:1.6}
+.section{display:none}.section.active{display:block}
+
+/* Phase blocks */
+.phase{border:1px solid var(--line);border-radius:16px;margin:0 0 16px;overflow:hidden}
+.phase-hdr{display:flex;align-items:center;gap:8px;padding:10px 14px;background:#f8fafc;cursor:pointer;user-select:none;transition:background .15s}
+.phase-hdr:hover{background:#f1f5f9}
+.phase-num{font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;color:#fff}
+.phase-title{font-size:16px;font-weight:700}
+.phase-time{font-size:12px;color:var(--muted);margin-left:auto}
+.phase-chev{font-size:11px;color:var(--muted);transition:transform .2s}
+.phase-chev.open{transform:rotate(90deg)}
+.phase-body{padding:6px 14px 14px}
+
+/* Line groups */
+.line{margin:8px 0 0}
+.line-hdr{display:flex;align-items:center;gap:6px;padding:6px 0;cursor:pointer;user-select:none}
+.line-hdr:hover .line-title{color:var(--ink)}
+.line-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.line-title{font-size:13px;font-weight:600;color:var(--muted);transition:color .15s}
+.line-cnt{font-size:11px;color:var(--muted);margin-left:auto;flex-shrink:0}
+.line-chev{font-size:10px;color:var(--muted);transition:transform .2s}
+.line-chev.open{transform:rotate(90deg)}
+.line-body{padding:2px 0 2px 12px;border-left:1px solid var(--line);margin-left:3px}
+
+/* Task items */
+.task{display:flex;gap:8px;padding:7px 4px;border-bottom:1px solid #f1f5f9;align-items:flex-start;transition:opacity .25s}
+.task:last-child{border-bottom:none}
+.task.done{opacity:.45}
+.task-cb{display:none}
+.task-cb-label{width:16px;height:16px;border:1.5px solid #c8d0da;border-radius:4px;flex-shrink:0;margin-top:2px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s}
+.task-cb:checked+.task-cb-label{background:#16a34a;border-color:#16a34a}
+.task-cb:checked+.task-cb-label svg{opacity:1}
+.task-cb-label svg{width:10px;height:10px;opacity:0;transition:opacity .12s}
+.task-info{flex:1;min-width:0}
+.task-name{font-size:13px;color:var(--ink);line-height:1.55;outline:none;border-radius:4px;padding:1px 3px;margin:-1px -3px;transition:background .15s}
+.task-name:hover{background:rgba(37,99,235,.04)}
+.task-name:focus{background:#eff6ff;box-shadow:0 0 0 2px rgba(37,99,235,.15)}
+.task.done .task-name{text-decoration:line-through;color:#94a3b8}
+.task-meta{font-size:11px;color:var(--muted);margin-top:2px;display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:10px;padding:1px 6px;border-radius:4px;background:#f1f5f9;color:#64748b}
+.tag-dep{background:#fef3c7;color:#92400e}
+.tag-risk{background:#fee2e2;color:#991b1b}
+.task-del{border:none;background:#fef2f2;color:#e05252;cursor:pointer;font-size:10px;border-radius:4px;padding:2px 8px;transition:all .15s;flex-shrink:0;margin-top:1px;font-family:inherit}
+.task-del:hover{background:#fee2e2;color:#dc2626}
+
+/* Add task input */
+.add-row{display:flex;gap:6px;margin-top:8px;padding:4px 0}
+.add-input{flex:1;font-size:12px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;outline:none;font-family:inherit;background:var(--card)}
+.add-input:focus{border-color:var(--blue)}
+.add-btn{font-size:12px;padding:4px 12px;border:1px solid var(--line);border-radius:8px;background:#f8fafc;cursor:pointer;color:var(--muted);font-weight:500;white-space:nowrap}
+.add-btn:hover{background:var(--blue);color:#fff;border-color:var(--blue)}
+
+/* Flywheel */
+.flywheel-box{background:linear-gradient(135deg,#0f172a,#164e63);border-radius:var(--radius);padding:20px 24px;margin:20px 0;color:#fff;font-size:14px;line-height:1.8}
+.flywheel-box b{font-weight:600}
+
+/* Footer */
+.footer{text-align:center;padding:32px 0;font-size:12px;color:var(--muted);border-top:1px solid var(--line);margin-top:40px}
+
+@media(max-width:640px){
+  .hero h1{font-size:28px}
+  .nav-inner{gap:3px}
+  .tab-btn{font-size:12px;padding:5px 10px}
+}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-logo">
+    <span style="font-size:18px;font-weight:700;color:#1c2430">本一科技</span>
+    <span style="font-size:11px;color:#667085;margin-left:4px">The One AITech</span>
+  </div>
+  <p style="font-size:12px;letter-spacing:3px;color:rgba(255,255,255,.5);margin:0 0 4px">FITI 2026 · CXO BATTLE FORMATION</p>
+  <h1>Founders 戰鬥陣型</h1>
+  <p>基於 FITI 業師諮詢洞察，重塑 CXO 角色定義、第一年 KPI 與 0–180 天具體行動路線圖。<br>每一項都可勾選、刪除、自由新增。</p>
+  <div class="hero-tags">
+    <span>台灣深耕</span><span>醫院品牌化白標 AI</span><span>Clinical Harness Engineering</span><span>DRI 原則</span>
+  </div>
+</div>
+
+<div class="nav">
+  <div class="nav-inner">
+    <div class="nav-brand">本一科技</div>
+    <button class="tab-btn active" onclick="showTab('ceo')">CEO · Chiu</button>
+    <button class="tab-btn" onclick="showTab('coo')">COO · 范硯平</button>
+    <button class="tab-btn" onclick="showTab('cto')">CTO · 廖家德</button>
+    <button class="tab-btn" onclick="showTab('cfo')">CFO+CSO · 唐源駿</button>
+  </div>
+</div>
+
+<div class="wrap">
+
+<div class="thesis">
+  <div class="card">
+    <p style="font-size:11px;font-weight:700;letter-spacing:3px;color:var(--red);margin:0 0 6px">EXECUTIVE THESIS</p>
+    <h2 style="font-size:22px;margin:0 0 8px">本一現在不是缺機會，而是缺「選擇性」。</h2>
+    <p style="font-size:14px;color:var(--muted);margin:0">CEO 定方向 → COO 把策略變交付 → CTO 把交付變平台 → CFO+CSO 算清楚走得久。每個任務一位 DRI，其他只做協同。</p>
+  </div>
+</div>
+
+<div id="app"></div>
+
+</div>
+
+<div class="footer">
+  本一科技 The One AITech Co., Ltd.｜CXO Battle Formation｜FITI 2026-1 業師諮詢整理<br>
+  Confidential / Internal Use｜v2.0 · 含互動式工作項目管理
+</div>
+
+<script>
+const DATA = {
+  ceo: {
+    role: "CEO", name: "邱瓊玉 Chiu", color: "#7c3aed", title: "定方向、定敘事、定關係",
+    subtitle: "讓市場知道本一要去哪裡",
+    phases: [
+      { id:"ceo-p1", label:"建地基", time:"0–30 天", color:"#dc2626", lines:[
+        { title:"台灣深耕主戰略", tasks:[
+          {n:"撰寫台灣深耕 Strategy Memo（3-5 頁）：為何 2026 先不國際化、台灣市場數據論證、Clinical Harness 不可替代性",tags:["Strategy Memo v1","W1-W2"]},
+          {n:"列出 10 家優先醫院名單，按「決策意願 × 導入複雜度 × 營收潛力」排序，標注每家 champion",tags:["Pipeline 表"],dep:"依賴 COO 既有案盤點",t:"W2-W3"},
+          {n:"定義 NOT-DO List：不做國際交付 / 不做 C 端消費者 / 不接低於 XX 萬的案子，founder 會議共識",tags:["NOT-DO List v1","W3"]}
+        ]},
+        { title:"投資人敘事重建", tasks:[
+          {n:"5 分鐘 Pitch 2.0 重寫：嚴苛問題 → Clinical Harness → Demo → Traction → 商模 → Ask",tags:["Pitch 5min v2","W1-W2"]},
+          {n:"Mission 定版「讓人，活得像人」+ 四大價值，輸出品牌故事一頁圖",tags:["Brand Story","W2"]},
+          {n:"準備「業師會問的 10 個問題」答案庫：為何不用大廠/Jubo/護城河/白標 IP/定價",tags:["Q&A 答案庫"],dep:"依賴 CFO 定價初版",t:"W3-W4"}
+        ]},
+        { title:"醫院關係經營", tasks:[
+          {n:"啟動 2-3 家新醫院 C-suite 拜訪（院長/副院長層級），每次 24h 內輸出訪談筆記",tags:["訪談紀錄 ×2-3","W2-W4"]},
+          {n:"盤點既有三家醫院（羅東博愛/輔大/新竹國軍）的擴展機會：未導入科別/職類",tags:["擴展清單"],dep:"依賴 COO 盤點",t:"W3"},
+          {n:"確認政策端友好關係 1-2 節點（衛福部/健保署/醫策會），建立每季交流",tags:["政策關係圖","W4"]}
+        ]},
+        { title:"國際 / 募資 / 文化", tasks:[
+          {n:"國際友好關係清單整理：越南/日本已建聯絡人，角色 = facilitator，每季 catch-up",tags:["國際關係清單","W2"]},
+          {n:"定義募資紅線：純財務型不拿/要控制權不拿/沒帶資源不拿",tags:["投資人 Profile","W3"]},
+          {n:"與四位 founder 各 90 分鐘 1-on-1 深度對話，關係校準不是績效面談",tags:["1-on-1 筆記 ×4"],risk:"風險：拖延",t:"W2-W4"},
+          {n:"啟動「生命章程」草稿：工作價值觀/底線/溝通規則/衝突處理，CEO 寫 v0.1 再共創",tags:["生命章程 v0.1","W3-W4"]},
+          {n:"啟動「每月 CEO 公開信」制度（500 字內），跟全團隊說公司在哪、要去哪、本月最重要的事",tags:["CEO Letter #1","W4"]}
+        ]}
+      ]},
+      { id:"ceo-p2", label:"打樣板", time:"30–60 天", color:"#f97316", lines:[
+        { title:"敘事升級與對外亮相", tasks:[
+          {n:"完成 30 分鐘投資人版 Deck：Clinical Harness 定義 + 八層架構簡化版 + 三年 P&L + Case Study ×2",tags:["Investor Deck v1"],dep:"依賴 CTO 八層架構 + CFO P&L",t:"W5-W6"},
+          {n:"建立 One-pager（問題→方案→Traction→團隊→Contact），PDF + 數位版",tags:["One-pager v1","W5"]},
+          {n:"選定 1-2 個公開場合亮相（醫療 AI 論壇/峰會/媒體），建立 Clinical Harness 品類認知",tags:["論壇/媒體出席","W6-W8"]}
+        ]},
+        { title:"策略募資啟動", tasks:[
+          {n:"啟動 2-3 家策略資源對話：(1)有醫院通路法人 (2)有政府背書基金 (3)有交付能力 HIS/SI",tags:["投資人接觸紀錄"],dep:"依賴 CFO 通路評分",t:"W5-W8"},
+          {n:"決定 Pre-A 條件底線：估值範圍/釋股上限/董事席位/策略資源承諾（CEO 決策）",tags:["Term Sheet 條件書"],risk:"風險：估值落差",t:"W6"},
+          {n:"與策略型機構完成至少一次正式會面，帶 CTO 廖家德做臨床背書",tags:["會議紀錄","W7-W8"]}
+        ]},
+        { title:"醫院推進 + 文化落地", tasks:[
+          {n:"Pipeline 進度追蹤制度化：每週更新看板，標注每家下一步行動與 blocker",tags:["Pipeline 看板"],dep:"依賴 COO 追蹤表",t:"W5"},
+          {n:"推動 ≥1 家新醫院進入意向書/MOU 簽署，CEO 親自參與關鍵會議",tags:["MOU/LOI ×1","W6-W8"]},
+          {n:"生命章程 v1 全員討論會，取得 9 人共識並正式發布",tags:["生命章程 v1","W6"]},
+          {n:"建立「每月 1-on-1」固定制度：與每位同事 30 分鐘，問三個問題",tags:["1-on-1 行事曆","W5"]}
+        ]}
+      ]},
+      { id:"ceo-p3", label:"複製擴張", time:"60–180 天", color:"#16a34a", lines:[
+        { title:"募資 close + 估值建構", tasks:[
+          {n:"Pre-A 做出明確決策：close 或 not-yet（記錄原因，不是拖延）",tags:["募資決策 Memo","W9-W16"]},
+          {n:"完成 Investor Memo（2,000-3,000 字）：市場/產品/競爭/團隊/財務/Ask",tags:["Investor Memo"],dep:"依賴 CFO P&L",t:"W10-W12"},
+          {n:"建立「拒絕清單」：追蹤被拒絕的投資機會及原因，募資紀律的證明",tags:["拒絕清單","持續"]},
+          {n:"如 Pre-A close：完成股東協議/董事會組成/投資人 onboarding 報告格式",tags:["投資人 onboarding"],dep:"依賴 CFO 法務",t:"W16-W24"}
+        ]},
+        { title:"醫院簽約 + 品牌建立", tasks:[
+          {n:"推動 ≥3 家醫院進入簽約/go-live，CEO 負責高層關係，COO 負責交付",tags:["簽約 ×3"],dep:"依賴 COO+CTO",t:"W9-W24"},
+          {n:"選定 1 家「標竿醫院」深度合作，聯合發新聞稿或研討會演講",tags:["聯合發布","W12-W20"]},
+          {n:"品牌敘事對外發布：深度媒體報導或 keynote ×1，主題 = Clinical Harness Engineering",tags:["媒體/keynote","W16-W24"]},
+          {n:"建立 CEO 月報制度：Pipeline/營收/團隊/下月 top 3，同時寄投資人和團隊",tags:["CEO 月報","W9 起每月"]}
+        ]},
+        { title:"組織進化", tasks:[
+          {n:"與 CTO 共定 IP 保護邊界：不能開源/不能讓通路碰到的模組，CEO 做策略判斷",tags:["IP 策略 Memo"],dep:"依賴 CTO IP 盤點",t:"W12"},
+          {n:"判斷 9 人團隊第一個缺口：業務/導入/研發？做出招募優先序決策",tags:["招募 JD ×1-2","W16-W20"]},
+          {n:"180 天路線圖回顧 + 四位 founder 半年校準會議，重新校準 Y2",tags:["半年回顧","W24"]},
+          {n:"評估生命章程 v1 運作狀態，修訂 v1.1",tags:["章程 v1.1","W24"]}
+        ]}
+      ]}
+    ]
+  },
+  coo: {
+    role: "COO", name: "范硯平", color: "#16a34a", title: "把策略變交付",
+    subtitle: "讓本一真的到得了",
+    phases: [
+      { id:"coo-p1", label:"建地基", time:"0–30 天", color:"#dc2626", lines:[
+        { title:"使用者旅程與產品鐵律", tasks:[
+          {n:"完成居護 User Journey 一頁流程圖：醫師/護理師/藥師各職類從開啟到完成的完整路徑",tags:["User Journey 圖","W1-W2"]},
+          {n:"定義產品鐵律並取得全團隊共識：20 秒內完成 / 平均修改 ≤3 處 / 一鍵回寫 / 不中斷原工作流 / 可審閱可追溯",tags:["產品鐵律文件","W1"]},
+          {n:"建立 Harness Acceptance Test 清單：每個新模組上線前必須通過的 5 項驗收條件",tags:["HAT 清單 v1","W2-W3"]}
+        ]},
+        { title:"既有案盤點與 Case Study", tasks:[
+          {n:"盤點羅東博愛/輔大/新竹國軍的導入狀態：使用科別/人數/頻率/回饋/未擴展機會",tags:["導入狀態盤點表","W1-W2"]},
+          {n:"從既有案中選 1-2 家，產出初版 Case Study：導入時間/使用量/節省工時/續約意願",tags:["Case Study ×1-2","W2-W4"]},
+          {n:"統計既有案的「真實使用數據」：月活工作流數/AI 修改率/生成時間，建立基線",tags:["基線數據表","W2"]}
+        ]},
+        { title:"補助案與 Sprint", tasks:[
+          {n:"FITI 競賽後續推進：根據業師回饋調整材料、完成 20 強→10 強準備",tags:["FITI 材料更新","W1-W4"]},
+          {n:"深耕計畫（健康台灣深耕計畫）推進：完成範疇三/四 checkpoint 回報",tags:["深耕計畫報告","持續"]},
+          {n:"啟動 2 週 Stakeholder Sprint：與 3-5 位臨床使用者密集訪談，驗證產品方向",tags:["Sprint 訪談紀錄"],dep:"依賴 CTO 安排場域",t:"W3-W4"}
+        ]}
+      ]},
+      { id:"coo-p2", label:"打樣板", time:"30–60 天", color:"#f97316", lines:[
+        { title:"Deployment Playbook", tasks:[
+          {n:"完成 Deployment Playbook v1：從簽約→IT 需求確認→資料接口→權限設定→測試→教育訓練→go-live，標準化 SOP",tags:["Playbook v1","W5-W6"]},
+          {n:"定義通路共同交付 SOP（RACI）：本一/醫院 IT/HIS 廠商各負責什麼",tags:["RACI 表","W5-W6"]},
+          {n:"建立導入風險 Register：客製化需求/砍價/延款/使用率不足/champion 離職，各標注緩解措施",tags:["風險 Register","W6"]}
+        ]},
+        { title:"Pipeline 管理與客戶成功", tasks:[
+          {n:"建立 10 家醫院 Pipeline 追蹤表，每週更新狀態（接觸/拜訪/PoC/簽約/導入/go-live）",tags:["Pipeline 看板","W5"]},
+          {n:"設計客戶成功月報模板：使用率/滿意度/擴展機會/風險警示，每月產出",tags:["月報模板","W6"]},
+          {n:"設計續約流程：提前 90 天啟動續約對話，標準化續約/升級/退出路徑",tags:["續約 SOP","W7-W8"]}
+        ]},
+        { title:"居護 PoC 啟動", tasks:[
+          {n:"確認居護付費 PoC 場域（1-2 家居護機構），定義成功指標：流程完整度/硬體穩定性/韌體回寫成功率/使用者滿意度",tags:["PoC 計畫書"],dep:"依賴 CTO 居護三體規格",t:"W5-W6"},
+          {n:"啟動 PoC 執行，每週追蹤進度並產出週報",tags:["PoC 週報","W7-W8"]}
+        ]}
+      ]},
+      { id:"coo-p3", label:"複製擴張", time:"60–180 天", color:"#16a34a", lines:[
+        { title:"規模化交付", tasks:[
+          {n:"≥5 家醫院完成 go-live，導入週期控制在 ≤90 天/院",tags:["Go-live ×5","W9-W24"]},
+          {n:"Deployment Playbook v2 迭代：根據前 5 家經驗，壓縮流程、標準化教育訓練",tags:["Playbook v2","W16"]},
+          {n:"完成 Case Study ≥3 篇（含數據：導入天數/月活/修改率/節省工時金額化）",tags:["Case Study ×3","W12-W20"]}
+        ]},
+        { title:"產品包與續約", tasks:[
+          {n:"定義 Bronze/Silver/Gold 產品包，與 CFO+CSO 的費率表對齊",tags:["產品包定義"],dep:"依賴 CFO 費率表",t:"W12"},
+          {n:"客戶成功月報體系正式上線，每月產出，CEO 月報引用其中數據",tags:["月報體系上線","W10"]},
+          {n:"達成續約率 ≥90%（含科別擴展率追蹤）",tags:["續約率 ≥90%","W24"]}
+        ]},
+        { title:"居護驗證完成", tasks:[
+          {n:"居護付費 PoC 完成：驗證流程/硬體/韌體/回寫全鏈路，產出結論報告",tags:["PoC 結論報告","W16-W20"]},
+          {n:"根據 PoC 結果，決策居護是否進入 Y2 正式商業化",tags:["居護 Go/No-Go","W20-W24"]}
+        ]}
+      ]}
+    ]
+  },
+  cto: {
+    role: "CTO", name: "廖家德", color: "#2563eb", title: "把現場變平台",
+    subtitle: "奇美醫院實證醫學暨醫療政策中心主任 · 讓這條路可以複製",
+    phases: [
+      { id:"cto-p1", label:"建地基", time:"0–30 天", color:"#dc2626", lines:[
+        { title:"Harness Map 與八層架構", tasks:[
+          {n:"Harness Map v1 完成 2 個模組（居護 + 醫護紀錄）：列出每個模組的時間壓力/資料缺口/HIS 限制/人因摩擦/責任邊界",tags:["Harness Map v1","W1-W3"]},
+          {n:"Clinical Context & Workflow Engineering 八層架構草稿：從資料脈絡→語境補全→稽核→方法論，定義每層的 input/output",tags:["八層架構草稿","W2-W4"]},
+          {n:"與 COO 對齊：Harness Map 的「嚴苛情境」如何對應到 Harness Acceptance Test 的驗收條件",tags:["HAT 對齊"],dep:"依賴 COO HAT 清單",t:"W3"}
+        ]},
+        { title:"白標平台與硬體", tasks:[
+          {n:"白標平台概念架構設計：前台醫院品牌/後台本一引擎/usage dashboard/模組插拔介面",tags:["平台架構圖","W2-W4"]},
+          {n:"BodyCam 韌體穩定性盤點：列出已知 bug/斷線率/續航問題/固件更新機制",tags:["韌體盤點表","W1-W2"]},
+          {n:"居護工作流軟硬韌三體技術規格書草稿：定義軟體流程/硬體觸發/韌體回寫三者的介面",tags:["三體規格書草稿","W3-W4"]}
+        ]},
+        { title:"IP 與資安", tasks:[
+          {n:"IP 主題清單確認：嚴苛情境辨識/語境補全演算法/低摩擦工作流設計/BodyCam 觸發機制",tags:["IP 主題清單","W2"]},
+          {n:"啟動與專利事務所初步諮詢，確認 2 件優先申請標的",tags:["專利諮詢","W3-W4"]},
+          {n:"資安合規初步盤點：在地部署規格/資料流向/存取控管/稽核日誌需求",tags:["資安盤點表","W3"]}
+        ]}
+      ]},
+      { id:"cto-p2", label:"打樣板", time:"30–60 天", color:"#f97316", lines:[
+        { title:"架構定稿與 MVP", tasks:[
+          {n:"Clinical Context Engineering 八層架構 v1 正式定稿，產出技術白皮書（供投資人/業師/醫院參考）",tags:["八層架構 v1","W5-W6"]},
+          {n:"白標後台引擎 MVP 開發啟動：至少包含使用者管理/模組配置/usage 計量/簡易 dashboard",tags:["白標 MVP","W5-W8"]},
+          {n:"HIS/EMR/LIS 介接框架標準化：定義 API 規格/SSO/RBAC/audit log，輸出「HIS 介接手冊」",tags:["HIS 介接手冊","W6-W8"]}
+        ]},
+        { title:"IP + 資安", tasks:[
+          {n:"2 件專利主題確認 × 申請文件撰寫啟動（與專利事務所協作）",tags:["專利申請啟動","W5-W7"]},
+          {n:"選定第三方資安稽核單位，啟動稽核準備（gap analysis + 修補計畫）",tags:["資安稽核選定","W6"]},
+          {n:"定義技術 IP 保護機制：template 保護/反向工程限制/授權金鑰管理",tags:["IP 保護方案","W7-W8"]}
+        ]}
+      ]},
+      { id:"cto-p3", label:"複製擴張", time:"60–180 天", color:"#16a34a", lines:[
+        { title:"平台上線與穩定", tasks:[
+          {n:"白標平台 v1 正式上線（含 usage dashboard + 模組配置 + 計量報表）",tags:["平台 v1 上線","W12-W16"]},
+          {n:"系統上線穩定度達 ≥99.5%，建立監控告警機制",tags:["穩定度 ≥99.5%","W16-W24"]},
+          {n:"居護軟硬韌三體 v1 正式交付，配合 COO 的 PoC 驗證",tags:["三體 v1"],dep:"依賴 COO PoC 時程",t:"W12-W16"}
+        ]},
+        { title:"專利與稽核完成", tasks:[
+          {n:"≥2 件專利正式送件申請",tags:["專利送件 ×2","W12-W16"]},
+          {n:"第三方資安稽核通過，取得正式報告",tags:["資安稽核報告","W16-W20"]},
+          {n:"Harness Map v2：根據前 5 家醫院實戰經驗，新增/修訂嚴苛情境模組",tags:["Harness Map v2","W20-W24"]}
+        ]}
+      ]}
+    ]
+  },
+  cfo: {
+    role: "CFO+CSO", name: "唐源駿", color: "#f97316", title: "算清楚，走得久",
+    subtitle: "確認這條路值得走、也不會把公司賣歪",
+    phases: [
+      { id:"cfo-p1", label:"建地基", time:"0–30 天", color:"#dc2626", lines:[
+        { title:"財務模型重做", tasks:[
+          {n:"三年 P&L 重做 v1：核心營收（導入/SaaS/usage/硬體）與其他收入（政府補助）完全分開",tags:["P&L v1","W1-W3"]},
+          {n:"Burn rate 現況精算：排除一次性支出後的真實月燒（目標 ≤NT$300 萬/月），計算現金跑道",tags:["Burn 分析表","W1-W2"]},
+          {n:"定價初版設計：導入費 + 模組費 + usage/token fee + 維護升級，分出 Bronze/Silver/Gold 產品包概念",tags:["定價初版","W2-W3"]}
+        ]},
+        { title:"通路與合約", tasks:[
+          {n:"通路初始名單建立：列出所有潛在 HIS/SI/設備商/CVC，標注已接觸/未接觸/關係深淺",tags:["通路名單","W2"]},
+          {n:"ROI Calculator 框架設計：每院/每職類/每月可量化的工時節省 → 金額化公式",tags:["ROI 框架","W3-W4"]},
+          {n:"白標授權合約關鍵條款草稿：DPA/ownership/usage clause/升級權/反向工程限制",tags:["合約草稿"],dep:"依賴 CTO IP 主題",t:"W3-W4"}
+        ]}
+      ]},
+      { id:"cfo-p2", label:"打樣板", time:"30–60 天", color:"#f97316", lines:[
+        { title:"三種 Scenario + 評分", tasks:[
+          {n:"完成三種財務 scenario：A 收入驅動型 / B VC 資金型 / C 策略合作型，各算現金流/毛利/資金需求/控制權成本",tags:["3 Scenarios","W5-W6"]},
+          {n:"策略通路評分完成 ≥5 家：按「關係深度 × 合作意圖 × 執行能力 × 風險」四軸打分",tags:["通路評分表","W5-W7"]},
+          {n:"政府補助 ROI 與治理成本評估：每案的「真實行政成本」vs「拿到的錢 + 品牌效益」",tags:["補助 ROI 評估","W6-W7"]}
+        ]},
+        { title:"合約 + 指標", tasks:[
+          {n:"白標授權合約模板 v1 完成（經法律諮詢），可直接用於新醫院簽約",tags:["合約模板 v1"],dep:"依賴法律顧問",t:"W6-W8"},
+          {n:"9 個核心指標定義完成 + 儀表板 UI 設計（導入週期/月活/修改率/生成時間/recurring revenue/模組擴張/續約率/節省工時/HAT 通過率）",tags:["指標定義 + 設計","W7-W8"]},
+          {n:"ROI Calculator v1 完成：可在醫院拜訪時現場展示的互動工具",tags:["ROI Calculator v1","W7-W8"]}
+        ]}
+      ]},
+      { id:"cfo-p3", label:"複製擴張", time:"60–180 天", color:"#16a34a", lines:[
+        { title:"定價與合作落地", tasks:[
+          {n:"標準化費率表正式定版，與 COO 的 Bronze/Silver/Gold 產品包完全對齊",tags:["費率表定版"],dep:"依賴 COO 產品包",t:"W12"},
+          {n:"啟動 2-3 家非股權通路合作（HIS 代理/SI 合作/設備商搭售），驗證合作模式",tags:["通路合作 ×2-3","W12-W20"]},
+          {n:"IFRS 轉換啟動 × 會計師事務所選定，為未來募資/上市做準備",tags:["IFRS 啟動","W16-W20"]}
+        ]},
+        { title:"儀表板與跑道", tasks:[
+          {n:"9 個核心指標追蹤儀表板正式上線，CEO/CXO 每週可查看即時數據",tags:["儀表板上線","W12-W16"]},
+          {n:"現金跑道維持 ≥12 個月（含已確認的補助款），每月更新 runway forecast",tags:["Runway ≥12M","持續"]},
+          {n:"為 CEO 的 Investor Memo 提供完整的財務數據包：P&L/CAC/LTV/Unit Economics",tags:["財務數據包"],dep:"依賴 CEO Memo 時程",t:"W10-W12"}
+        ]}
+      ]}
+    ]
+  }
+};
+
+function renderAll(){
+  const app = document.getElementById('app');
+  let html = '';
+  for(const key of ['ceo','coo','cto','cfo']){
+    const d = DATA[key];
+    html += `<div class="section${key==='ceo'?' active':''}" id="sec-${key}">`;
+    html += `<div style="margin-top:24px"><p class="sec-tag">${d.role} ACTION PLAN</p>`;
+    html += `<p class="sec-title">${d.name} — ${d.title}</p>`;
+    html += `<p class="sec-desc">${d.subtitle}</p></div>`;
+    for(const ph of d.phases){
+      html += `<div class="phase" id="${ph.id}">`;
+      html += `<div class="phase-hdr" onclick="togPh('${ph.id}')">`;
+      html += `<span class="phase-num" style="background:${ph.color}">${ph.label.substring(0,2)}</span>`;
+      html += `<span class="phase-title">${ph.label}</span>`;
+      html += `<span class="phase-time">${ph.time}</span>`;
+      html += `<span class="phase-chev${ph===d.phases[0]?' open':''}" id="${ph.id}-chev">&#9654;</span>`;
+      html += `</div>`;
+      html += `<div class="phase-body" id="${ph.id}-body"${ph!==d.phases[0]?' style="display:none"':''}>`;
+      for(let li=0;li<ph.lines.length;li++){
+        const line = ph.lines[li];
+        const lineId = `${ph.id}-L${li}`;
+        html += `<div class="line">`;
+        html += `<div class="line-hdr" onclick="togLine('${lineId}')">`;
+        html += `<span class="line-dot" style="background:${d.color}"></span>`;
+        html += `<span class="line-title">${line.title}</span>`;
+        html += `<span class="line-cnt" id="${lineId}-cnt">${line.tasks.length} 項</span>`;
+        html += `<span class="line-chev open" id="${lineId}-chev">&#9654;</span>`;
+        html += `</div>`;
+        html += `<div class="line-body" id="${lineId}-body">`;
+        for(let ti=0;ti<line.tasks.length;ti++){
+          html += renderTask(line.tasks[ti], `${lineId}-T${ti}`);
+        }
+        html += `<div class="add-row"><input class="add-input" id="${lineId}-input" placeholder="新增工作項目..." onkeydown="if(event.key==='Enter')addTask('${lineId}')"><button class="add-btn" onclick="addTask('${lineId}')">+ 新增</button></div>`;
+        html += `</div></div>`;
+      }
+      html += `</div></div>`;
+    }
+    // Flywheel at bottom of each section
+    if(key==='ceo') html += `<div class="flywheel-box"><b>CEO 的北極星：</b>每一個決策都回到一個問題——「這件事讓本一離『可複製、可定價、可交付、可續約』更近，還是更遠？」如果答案不確定，就先不做。</div>`;
+    if(key==='coo') html += `<div class="flywheel-box"><b>COO 的鐵律：</b>從第 3 家醫院開始，每一次導入是否比上一次更快更便宜？如果不是，代表 Playbook 沒有在進化。</div>`;
+    if(key==='cto') html += `<div class="flywheel-box"><b>CTO 的護城河：</b>護城河不是 LLM，而是把臨床現場的嚴苛性工程化——不完整資訊、低容錯、責任歸屬、HIS 限制。這四道門檻是大廠和 Jubo 都跨不過的。</div>`;
+    if(key==='cfo') html += `<div class="flywheel-box"><b>CFO+CSO 的紀律：</b>「不為募資而募資」不是口號——每一次說 No 都在提高下一次說 Yes 的議價力。財務模型的價值不是算準，是讓 CEO 知道哪條路走不通。</div>`;
+    html += `</div>`;
+  }
+  app.innerHTML = html;
+}
+
+function renderTask(t, id){
+  let tags = '';
+  if(t.tags) t.tags.forEach(tg => tags += `<span class="tag">${tg}</span>`);
+  if(t.dep) tags += `<span class="tag tag-dep">${t.dep}</span>`;
+  if(t.risk) tags += `<span class="tag tag-risk">${t.risk}</span>`;
+  if(t.t) tags += `<span class="tag">${t.t}</span>`;
+  const cbId = id ? id+'-cb' : 'cb-'+Date.now();
+  return `<div class="task" id="${id}"><input type="checkbox" class="task-cb" id="${cbId}" onchange="chk(this)"><label class="task-cb-label" for="${cbId}"><svg viewBox="0 0 12 10" fill="none"><path d="M1 5.5L4.5 9L11 1" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></label><div class="task-info"><div class="task-name" contenteditable="true" spellcheck="false">${t.n}</div>${tags?`<div class="task-meta">${tags}</div>`:''}</div><button class="task-del" onclick="delTask('${id}')">刪除</button></div>`;
+}
+
+function showTab(id){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.getElementById('sec-'+id).classList.add('active');
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  event.target.classList.add('active');
+  window.scrollTo({top:280,behavior:'smooth'});
+}
+function togPh(id){
+  const b=document.getElementById(id+'-body'),c=document.getElementById(id+'-chev');
+  if(b.style.display==='none'){b.style.display='';c.classList.add('open')}else{b.style.display='none';c.classList.remove('open')}
+}
+function togLine(id){
+  const b=document.getElementById(id+'-body'),c=document.getElementById(id+'-chev');
+  if(b.style.display==='none'){b.style.display='';c.classList.add('open')}else{b.style.display='none';c.classList.remove('open')}
+}
+function chk(cb){
+  const task = cb.closest('.task');
+  if(cb.checked) task.classList.add('done');
+  else task.classList.remove('done');
+}
+function delTask(id){
+  const el=document.getElementById(id);
+  if(!el)return;
+  const body=el.parentElement;
+  el.remove();
+  updateCnt(body);
+}
+function addTask(lineId){
+  const input=document.getElementById(lineId+'-input');
+  const text=input.value.trim();
+  if(!text)return;
+  const body=document.getElementById(lineId+'-body');
+  const addRow=body.querySelector('.add-row');
+  const id=lineId+'-custom-'+Date.now();
+  const div=document.createElement('div');
+  div.innerHTML=renderTask({n:text},id);
+  const task=div.firstChild;
+  body.insertBefore(task,addRow);
+  input.value='';
+  updateCnt(body);
+}
+function updateCnt(body){
+  const lineDiv=body.closest('.line');
+  if(!lineDiv)return;
+  const cnt=body.querySelectorAll('.task').length;
+  const cntEl=lineDiv.querySelector('.line-cnt');
+  if(cntEl) cntEl.textContent=cnt+' 項';
+}
+
+renderAll();
+</script>
+</body>
+</html>
